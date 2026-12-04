@@ -13,6 +13,7 @@ from test_group_advanced_configuration_parameters.test_group_advanced_configurat
 from test_group_statuses_and_results.test_group_statuses_and_results import TestGroupStatusesAndResults
 from test_group_structure_and_lifecycle.test_group_structure_and_lifecycle import TestGroupStructureAndLifecycle
 from test_group_endpoints.test_group_endpoints import TestGroupEndpoints
+from test_group_manual_flows.test_group_manual_flows import TestGroupManualFlows
 
 
 class TestSuiteTutorialConfig(OrcraftTestSuiteConfig):
@@ -29,6 +30,7 @@ class TestSuiteTutorialConfig(OrcraftTestSuiteConfig):
 			TestGroupStatusesAndResults(),
 			TestGroupStructureAndLifecycle(),
 			TestGroupEndpoints(),
+			TestGroupManualFlows(),
 		]
 	)
 

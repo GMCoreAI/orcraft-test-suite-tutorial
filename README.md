@@ -10,6 +10,7 @@ The test suite the [Orcraft tutorial](https://orcraft.app/tutorial/) builds, ste
 - Statuses and Results
 - Structure and Lifecycle
 - Endpoints
+- Manual Flows
 
 The entry point is `test_suite_tutorial.py`.
 
