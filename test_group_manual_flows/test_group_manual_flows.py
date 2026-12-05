@@ -7,14 +7,14 @@ from orcraft import (
 	OrcraftConfigField,
 )
 
-from test_group_manual_flows.test_message.test_message import TestMessage
-from test_group_manual_flows.test_selection.test_selection import TestSelection
-from test_group_manual_flows.test_multiple_selection.test_multiple_selection import TestMultipleSelection
-from test_group_manual_flows.test_text_entry.test_text_entry import TestTextEntry
-from test_group_manual_flows.test_selection_or_text.test_selection_or_text import TestSelectionOrText
-from test_group_manual_flows.test_multiple_selection_or_text.test_multiple_selection_or_text import TestMultipleSelectionOrText
-from test_group_manual_flows.test_timeout.test_timeout import TestTimeout
-from test_group_manual_flows.test_terminate.test_terminate import TestTerminate
+from test_group_manual_flows.test_user_action_message.test_user_action_message import TestUserActionMessage
+from test_group_manual_flows.test_user_action_selection.test_user_action_selection import TestUserActionSelection
+from test_group_manual_flows.test_user_action_multiple_selection.test_user_action_multiple_selection import TestUserActionMultipleSelection
+from test_group_manual_flows.test_user_action_text_entry.test_user_action_text_entry import TestUserActionTextEntry
+from test_group_manual_flows.test_user_action_selection_or_text.test_user_action_selection_or_text import TestUserActionSelectionOrText
+from test_group_manual_flows.test_user_action_multiple_selection_or_text.test_user_action_multiple_selection_or_text import TestUserActionMultipleSelectionOrText
+from test_group_manual_flows.test_user_action_timeout.test_user_action_timeout import TestUserActionTimeout
+from test_group_manual_flows.test_user_action_terminate.test_user_action_terminate import TestUserActionTerminate
 
 
 class TestGroupManualFlowsConfig(OrcraftTestGroupConfig):
@@ -22,19 +22,21 @@ class TestGroupManualFlowsConfig(OrcraftTestGroupConfig):
 	description = OrcraftConfigField.Text(
 		default=(
 			"Covers flows that stop and wait for the person at the controller: "
-			"a message, a selection of one or several options, a typed answer, and the ways such a wait ends."
+			"a message, a selection of one or several options, a typed answer, and the ways such a wait ends.\n"
+			"Every test works beside remote flows: the person's answer decides which mazes Endpoint 1 generates "
+			"and how they travel to Endpoint 2, where they are solved."
 		)
 	)
 	tests = OrcraftConfigField.Tests(
 		default_factory=lambda: [
-			TestMessage(),
-			TestSelection(),
-			TestMultipleSelection(),
-			TestTextEntry(),
-			TestSelectionOrText(),
-			TestMultipleSelectionOrText(),
-			TestTimeout(),
-			TestTerminate(),
+			TestUserActionMessage(),
+			TestUserActionSelection(),
+			TestUserActionMultipleSelection(),
+			TestUserActionTextEntry(),
+			TestUserActionSelectionOrText(),
+			TestUserActionMultipleSelectionOrText(),
+			TestUserActionTimeout(),
+			TestUserActionTerminate(),
 		]
 	)
 
