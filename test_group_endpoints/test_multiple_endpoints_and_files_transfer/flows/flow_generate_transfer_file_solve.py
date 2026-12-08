@@ -4,6 +4,7 @@ from orcraft import (
 	OrcraftTestFlow,
 	OrcraftTestFlowConfig,
 	OrcraftTestFlowResult,
+	OrcraftStepTransfer,
 	OrcraftResultField,
 	OrcraftConfigField,
 )
@@ -66,12 +67,14 @@ class FlowGenerateTransferFileSolve(OrcraftTestFlow):
 		self.result.maze_area = step_2_result.maze_area
 
 		# Transfer the maze file from test endpoint to aux endpoint
-		transfer_result = self.transfer(
+		transfer_result = self.run_step(
+			OrcraftStepTransfer,
 			src_endpoint=self.config.endpoint_1,
 			dst_endpoint=self.config.endpoint_2,
 			paths=step_2_result.maze_file_path,
 		)
-		if transfer_result:
+
+		if self.handle_errors(transfer_result, self.result):
 			return
 
 		# Step 3: load and solve the transferred maze on aux endpoint

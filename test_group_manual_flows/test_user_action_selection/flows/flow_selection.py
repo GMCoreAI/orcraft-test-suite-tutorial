@@ -4,6 +4,7 @@ from orcraft import (
 	OrcraftTestFlow,
 	OrcraftTestFlowConfig,
 	OrcraftTestFlowResult,
+	OrcraftStepUserAction,
 	OrcraftResultField,
 	OrcraftConfigField,
 )
@@ -31,8 +32,17 @@ class FlowSelection(OrcraftTestFlow):
 		super().__init__(config)
 
 	def _run_flow(self) -> None:
-		# With options the call returns the one the person picked.
-		size = self.user_action("Which maze should Endpoint 1 generate, as width x height?", options=MAZE_SIZES)
+		# With options the answer is the one the person picked.
+		size_result = self.run_step(
+			OrcraftStepUserAction,
+			message="Which maze should Endpoint 1 generate, as width x height?",
+			options=MAZE_SIZES,
+		)
+
+		if self.handle_errors(size_result, self.result):
+			return
+
+		size = size_result.answer
 
 		self.result.size = size
 		self.result.width, self.result.height = parse_maze_size(size)

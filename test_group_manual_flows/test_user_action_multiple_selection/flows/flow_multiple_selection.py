@@ -4,6 +4,7 @@ from orcraft import (
 	OrcraftTestFlow,
 	OrcraftTestFlowConfig,
 	OrcraftTestFlowResult,
+	OrcraftStepUserAction,
 	OrcraftResultField,
 	OrcraftConfigField,
 )
@@ -31,12 +32,18 @@ class FlowMultipleSelection(OrcraftTestFlow):
 		super().__init__(config)
 
 	def _run_flow(self) -> None:
-		# With multiple the call returns a tuple of the options the person ticked; none ticked is an empty tuple.
-		ways = self.user_action(
-			"How should the mazes travel from Endpoint 1 to Endpoint 2? Tick the ways to run.",
+		# With multiple the answer is a tuple of the options the person ticked; none ticked is an empty tuple.
+		ways_result = self.run_step(
+			OrcraftStepUserAction,
+			message="How should the mazes travel from Endpoint 1 to Endpoint 2? Tick the ways to run.",
 			options=WAYS,
 			multiple=True,
 		)
+
+		if self.handle_errors(ways_result, self.result):
+			return
+
+		ways = ways_result.answer
 
 		self.result.ways = ", ".join(ways)
 
@@ -46,6 +53,16 @@ class FlowMultipleSelection(OrcraftTestFlow):
 			return
 
 		# A single option makes the action a yes or no: ticked or not.
-		larger = self.user_action("Choose the size of the mazes.", options=("Larger mazes: 10 x 12 in place of 5 x 8",), multiple=True)
+		larger_result = self.run_step(
+			OrcraftStepUserAction,
+			message="Choose the size of the mazes.",
+			options=("Larger mazes: 10 x 12 in place of 5 x 8",),
+			multiple=True,
+		)
+
+		if self.handle_errors(larger_result, self.result):
+			return
+
+		larger = larger_result.answer
 
 		self.result.larger = bool(larger)

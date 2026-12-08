@@ -4,6 +4,7 @@ from orcraft import (
 	OrcraftTestFlow,
 	OrcraftTestFlowConfig,
 	OrcraftTestFlowResult,
+	OrcraftStepUserAction,
 	OrcraftResultField,
 	OrcraftConfigField,
 	OrcraftLogger as Logger,
@@ -31,12 +32,18 @@ class FlowMultipleSelectionOrText(OrcraftTestFlow):
 
 	def _run_flow(self) -> None:
 		# Multiple and text together: the ticked options, and a typed answer last in the tuple.
-		answers = self.user_action(
-			"Which mazes should Endpoint 1 generate? Tick any, and type one more as width x height.",
+		answers_result = self.run_step(
+			OrcraftStepUserAction,
+			message="Which mazes should Endpoint 1 generate? Tick any, and type one more as width x height.",
 			options=MAZE_SIZES,
 			multiple=True,
 			text=True,
 		)
+
+		if self.handle_errors(answers_result, self.result):
+			return
+
+		answers = answers_result.answer
 
 		self.result.sizes = ", ".join(answers)
 

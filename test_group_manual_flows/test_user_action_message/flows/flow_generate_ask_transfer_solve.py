@@ -4,6 +4,8 @@ from orcraft import (
 	OrcraftTestFlow,
 	OrcraftTestFlowConfig,
 	OrcraftTestFlowResult,
+	OrcraftStepTransfer,
+	OrcraftStepUserAction,
 	OrcraftResultField,
 	OrcraftConfigField,
 )
@@ -71,15 +73,23 @@ class FlowGenerateAskTransferSolve(OrcraftTestFlow):
 
 		# The flow waits here, between its remote steps, for as long as it takes;
 		# both endpoints stay held meanwhile, and the maze stays on Endpoint 1.
-		self.user_action(self.config.message)
+		ask_result = self.run_step(
+			OrcraftStepUserAction,
+			message=self.config.message,
+		)
+
+		if self.handle_errors(ask_result, self.result):
+			return
 
 		# Transfer the maze file from Endpoint 1 to Endpoint 2
-		transfer_result = self.transfer(
+		transfer_result = self.run_step(
+			OrcraftStepTransfer,
 			src_endpoint=self.config.endpoint_1,
 			dst_endpoint=self.config.endpoint_2,
 			paths=step_2_result.maze_file_path,
 		)
-		if transfer_result:
+
+		if self.handle_errors(transfer_result, self.result):
 			return
 
 		# Step 3: load and solve the transferred maze on Endpoint 2

@@ -4,6 +4,7 @@ from orcraft import (
 	OrcraftTestFlow,
 	OrcraftTestFlowConfig,
 	OrcraftTestFlowResult,
+	OrcraftStepUserAction,
 	OrcraftResultField,
 	OrcraftConfigField,
 )
@@ -28,8 +29,17 @@ class FlowTextEntry(OrcraftTestFlow):
 		super().__init__(config)
 
 	def _run_flow(self) -> None:
-		# With text the call returns what the person typed, as a string.
-		typed = self.user_action("Type the maze Endpoint 1 should generate, as width x height, for example 12 x 9.", text=True)
+		# With text the answer is what the person typed, as a string.
+		typed_result = self.run_step(
+			OrcraftStepUserAction,
+			message="Type the maze Endpoint 1 should generate, as width x height, for example 12 x 9.",
+			text=True,
+		)
+
+		if self.handle_errors(typed_result, self.result):
+			return
+
+		typed = typed_result.answer
 
 		self.result.size = typed
 

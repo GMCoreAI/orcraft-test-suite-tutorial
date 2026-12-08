@@ -5,6 +5,8 @@ from orcraft import (
 	OrcraftTestFlow,
 	OrcraftTestFlowConfig,
 	OrcraftTestFlowResult,
+	OrcraftStepRestartEndpoint,
+	OrcraftStepWaitForEndpointState,
 	OrcraftResultField,
 	OrcraftConfigField,
 )
@@ -81,34 +83,46 @@ class FlowEndpointLifecycle(OrcraftTestFlow):
 				return
 
 			if self.config.enable_reboot:
-				if self.wait_for_endpoint_state(
-					OrcraftEndpointState.OFFLINE,
+				step_offline = self.run_step(
+					OrcraftStepWaitForEndpointState,
 					endpoint=endpoint,
+					state=OrcraftEndpointState.OFFLINE,
 					timeout_sec=self.config.disconnect_timeout_sec,
-				):
+				)
+
+				if self.handle_errors(step_offline, self.result):
 					return
 			else:
-				if self.wait_for_endpoint_state(
-					OrcraftEndpointState.ONLINE,
+				step_online = self.run_step(
+					OrcraftStepWaitForEndpointState,
 					endpoint=endpoint,
+					state=OrcraftEndpointState.ONLINE,
 					timeout_sec=self.config.disconnect_timeout_sec,
-				):
+				)
+
+				if self.handle_errors(step_online, self.result):
 					return
 
-			if self.wait_for_endpoint_state(
-				OrcraftEndpointState.READY,
+			step_ready = self.run_step(
+				OrcraftStepWaitForEndpointState,
 				endpoint=endpoint,
+				state=OrcraftEndpointState.READY,
 				timeout_sec=self.config.connect_timeout_sec,
 				poll_interval_sec=5,
-			):
+			)
+
+			if self.handle_errors(step_ready, self.result):
 				return
 
 		elif mode == "restart":
-			if self.restart_endpoint(
+			step_restart = self.run_step(
+				OrcraftStepRestartEndpoint,
 				endpoint=endpoint,
 				disconnect_timeout_sec=self.config.disconnect_timeout_sec,
 				connect_timeout_sec=self.config.connect_timeout_sec,
-			):
+			)
+
+			if self.handle_errors(step_restart, self.result):
 				return
 
 		# Step 3: load and solve the saved maze to confirm the endpoint has recovered
