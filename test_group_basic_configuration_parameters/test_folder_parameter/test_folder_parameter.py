@@ -19,6 +19,7 @@ class TestFolderParameterConfig(OrcraftTestConfig):
 			"Runs the maze app executable with no arguments to display its help page and logs the output."
 		)
 	)
+	version = OrcraftConfigField.Text(default="1.1.0")
 	
 	maze_executable_folder = OrcraftConfigField.Folder(default="", label="Maze Executable Folder", required=True)
 

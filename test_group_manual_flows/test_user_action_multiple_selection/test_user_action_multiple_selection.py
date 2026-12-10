@@ -48,6 +48,7 @@ class TestUserActionMultipleSelectionConfig(OrcraftTestConfig):
 			"A second action with one option is a yes or no: ticked, the mazes are larger."
 		)
 	)
+	version = OrcraftConfigField.Text(default="2.0.0")
 
 	endpoint_1 = OrcraftConfigField.Endpoint(default="localhost", label="Endpoint 1")
 	endpoint_2 = OrcraftConfigField.Endpoint(default="localhost", label="Endpoint 2")

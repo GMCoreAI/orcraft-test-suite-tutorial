@@ -26,6 +26,7 @@ class TestDefaultEndpointAndPackageUploadConfig(OrcraftTestConfig):
 			"then verifies the solver finds no path."
 		)
 	)
+	version = OrcraftConfigField.Text(default="1.1.0")
 
 	test_endpoint = OrcraftConfigField.Endpoint(default="localhost", label="Test Endpoint")
 

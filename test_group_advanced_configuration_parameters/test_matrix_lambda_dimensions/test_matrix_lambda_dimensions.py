@@ -20,6 +20,7 @@ class TestMatrixLambdaDimensionsConfig(OrcraftTestConfig):
 			"Fetches the latest maze app release versions from GitHub and runs them across multiple commands."
 		)
 	)
+	version = OrcraftConfigField.Text(default="1.1.0")
 
 	matrix = OrcraftConfigField.Matrix(
 		OrcraftConfigField.Dimension.lambda_choice(label="Maze App Version", factory=lambda: fetch_maze_app_release_versions()),

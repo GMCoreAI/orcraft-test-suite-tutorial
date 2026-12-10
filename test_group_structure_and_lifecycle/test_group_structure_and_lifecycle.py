@@ -25,6 +25,7 @@ class TestGroupStructureAndLifecycleConfig(OrcraftTestGroupConfig):
 			"test cycle, then case — so each test is a strict superset of the previous one."
 		)
 	)
+	version = OrcraftConfigField.Text(default="2.0.0")
 	tests = OrcraftConfigField.Tests(
 		default_factory=lambda: [
 			TestStepsAndFlows(),

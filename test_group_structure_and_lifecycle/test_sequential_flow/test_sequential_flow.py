@@ -32,6 +32,7 @@ class TestSequentialFlowConfig(OrcraftTestConfig):
 			"taking the file from a step of Flow 1."
 		)
 	)
+	version = OrcraftConfigField.Text(default="2.0.0")
 
 	maze_executable_folder = OrcraftConfigField.PackageFolder(
 		default="",

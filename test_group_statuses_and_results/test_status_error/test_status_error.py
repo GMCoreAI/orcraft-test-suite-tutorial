@@ -21,6 +21,7 @@ class TestStatusErrorConfig(OrcraftTestConfig):
 			"causing an unhandled exception that reports Error status."
 		)
 	)
+	version = OrcraftConfigField.Text(default="1.1.0")
 
 	maze_bin_folder = OrcraftConfigField.Folder(
 		default="",

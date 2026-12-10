@@ -19,6 +19,7 @@ class TestFolderListParameterConfig(OrcraftTestConfig):
 			"Presents the available maze app commands as options and runs the maze app once per selected folder."
 		)
 	)
+	version = OrcraftConfigField.Text(default="1.1.0")
 
 	maze_executable_folders = OrcraftConfigField.FolderList(default=(), label="Maze Executable Folders", required=True)
 	

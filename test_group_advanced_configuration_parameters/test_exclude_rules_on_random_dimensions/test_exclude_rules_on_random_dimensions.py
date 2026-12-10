@@ -21,6 +21,7 @@ class TestExcludeRulesOnRandomDimensionsConfig(OrcraftTestConfig):
 			"Because excludes can drop a variable number of randomly sampled cases, the planned case count may legitimately differ between runs."
 		)
 	)
+	version = OrcraftConfigField.Text(default="1.1.0")
 
 	maze_executable_folder = OrcraftConfigField.Folder(default="", label="Maze Executable Folder", required=True, layout=OrcraftConfigField.Layout.NewRow)
 	maze_file = OrcraftConfigField.File(default="", label="Maze Save/Load File", layout=OrcraftConfigField.Layout.UnderPrevious)

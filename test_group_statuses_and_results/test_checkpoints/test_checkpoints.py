@@ -24,6 +24,7 @@ class TestCheckpointsConfig(OrcraftTestConfig):
 			"producing a different error than expected — illustrating how a single failing checkpoint marks the whole case as Fail."
 		)
 	)
+	version = OrcraftConfigField.Text(default="1.1.0")
 
 	maze_executable_folder = OrcraftConfigField.Folder(
 		default="",

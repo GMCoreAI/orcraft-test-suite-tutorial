@@ -21,7 +21,7 @@ class TestSuiteTutorialConfig(OrcraftTestSuiteConfig):
 	description = OrcraftConfigField.Text(
 		default="Demonstrates the Orcraft tutorial suite with real tests of the maze app."
 	)
-	version = OrcraftConfigField.Text(default="0.0.1")
+	version = OrcraftConfigField.Text(default="2.0.0")
 	groups = OrcraftConfigField.Groups(
 		default_factory=lambda: [
 			TestGroupIntro(),

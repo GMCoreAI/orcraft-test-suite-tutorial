@@ -36,6 +36,7 @@ class TestCaseSetupAndTeardownConfig(TestCycleSetupAndTeardownConfig):
 			"scopes at once."
 		)
 	)
+	version = OrcraftConfigField.Text(default="1.1.0")
 
 	# Two case cycles make the per-case scope (which brackets the case cycles)
 	# clearly distinct from the case-cycle loop it wraps.

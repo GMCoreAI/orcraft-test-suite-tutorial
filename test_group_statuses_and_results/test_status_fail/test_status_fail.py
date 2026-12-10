@@ -24,6 +24,7 @@ class TestStatusFailConfig(OrcraftTestConfig):
 			"the app is expected to write error messages for invalid inputs."
 		)
 	)
+	version = OrcraftConfigField.Text(default="1.1.0")
 
 	maze_executable_folder = OrcraftConfigField.Folder(
 		default="",

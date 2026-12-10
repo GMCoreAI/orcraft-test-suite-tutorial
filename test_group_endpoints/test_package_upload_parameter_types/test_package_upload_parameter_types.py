@@ -24,6 +24,7 @@ class TestPackageUploadParameterTypesConfig(OrcraftTestConfig):
 			"specific endpoints so files upload only where they are needed."
 		)
 	)
+	version = OrcraftConfigField.Text(default="1.1.0")
 
 	test_endpoint = OrcraftConfigField.Endpoint(default="localhost", label="Test Endpoint")
 	endpoint_1 = OrcraftConfigField.EndpointFanout(default=("localhost",), label="Endpoint 1")

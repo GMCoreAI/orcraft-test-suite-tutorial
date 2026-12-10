@@ -21,6 +21,7 @@ class TestGroupAdvancedConfigurationParametersConfig(OrcraftTestGroupConfig):
 	description = OrcraftConfigField.Text(
 		default="Covers tests that demonstrate advanced configuration parameters used with the maze app."
 	)
+	version = OrcraftConfigField.Text(default="1.1.0")
 	tests = OrcraftConfigField.Tests(
 		default_factory=lambda: [
 			TestLambdaSelectorParameter(),

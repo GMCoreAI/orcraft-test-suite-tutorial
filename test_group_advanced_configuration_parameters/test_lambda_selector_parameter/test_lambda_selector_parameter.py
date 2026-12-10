@@ -20,6 +20,7 @@ class TestLambdaSelectorParameterConfig(OrcraftTestConfig):
 			"Fetches available maze app releases from GitHub and lets you pick a version to run."
 		)
 	)
+	version = OrcraftConfigField.Text(default="1.1.0")
 
 	maze_app_version = OrcraftConfigField.SelectLambda(
 		default="",

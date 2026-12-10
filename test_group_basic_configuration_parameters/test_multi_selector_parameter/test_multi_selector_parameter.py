@@ -19,6 +19,7 @@ class TestMultiSelectorParameterConfig(OrcraftTestConfig):
 			"Selects one or more solving algorithms and runs the maze app once per selection."
 		)
 	)
+	version = OrcraftConfigField.Text(default="1.1.0")
 
 	maze_executable_folder = OrcraftConfigField.Folder(default="", label="Maze Executable Folder", required=True, layout=OrcraftConfigField.Layout.NewRow)
 

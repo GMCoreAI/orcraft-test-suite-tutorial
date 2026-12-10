@@ -30,6 +30,7 @@ class TestUserActionTextEntryConfig(OrcraftTestConfig):
 			"An answer that is not a size fails the test before anything runs on the endpoints."
 		)
 	)
+	version = OrcraftConfigField.Text(default="2.0.0")
 
 	endpoint_1 = OrcraftConfigField.Endpoint(default="localhost", label="Endpoint 1")
 	endpoint_2 = OrcraftConfigField.Endpoint(default="localhost", label="Endpoint 2")

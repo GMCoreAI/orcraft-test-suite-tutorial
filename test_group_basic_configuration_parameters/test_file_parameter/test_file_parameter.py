@@ -19,6 +19,7 @@ class TestFileParameterConfig(OrcraftTestConfig):
 			"Uses a file path for save/load operations with the maze app."
 		)
 	)
+	version = OrcraftConfigField.Text(default="1.1.0")
 
 	maze_executable_folder = OrcraftConfigField.Folder(default="", label="Maze Executable Folder", required=True)
 

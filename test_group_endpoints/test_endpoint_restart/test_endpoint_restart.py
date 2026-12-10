@@ -28,6 +28,7 @@ class TestEndpointRestartConfig(OrcraftTestConfig):
 			"spawns a separate test run for each one automatically."
 		)
 	)
+	version = OrcraftConfigField.Text(default="2.0.0")
 
 	test_endpoint = OrcraftConfigField.EndpointFanout(default=("localhost",), label="Test Endpoint")
 

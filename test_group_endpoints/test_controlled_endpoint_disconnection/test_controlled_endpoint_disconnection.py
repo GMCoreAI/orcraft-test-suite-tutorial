@@ -26,6 +26,7 @@ class TestControlledEndpointDisconnectionConfig(OrcraftTestConfig):
 			"After reconnection, a maze is generated and solved again to verify the endpoint has recovered fully."
 		)
 	)
+	version = OrcraftConfigField.Text(default="2.0.0")
 
 	test_endpoint = OrcraftConfigField.Endpoint(default="localhost", label="Test Endpoint")
 

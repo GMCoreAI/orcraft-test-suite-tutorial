@@ -26,6 +26,7 @@ class TestUserActionMessageConfig(OrcraftTestConfig):
 			"The steps before and after the question are the ones the Multiple Endpoints and Files Transfer test runs."
 		)
 	)
+	version = OrcraftConfigField.Text(default="2.0.0")
 
 	endpoint_1 = OrcraftConfigField.Endpoint(default="localhost", label="Endpoint 1")
 	endpoint_2 = OrcraftConfigField.Endpoint(default="localhost", label="Endpoint 2")

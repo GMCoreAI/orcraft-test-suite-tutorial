@@ -19,6 +19,7 @@ class TestBooleanParameterConfig(OrcraftTestConfig):
 			"Runs the maze app executable with or without the --help switch based on the toggle."
 		)
 	)
+	version = OrcraftConfigField.Text(default="1.1.0")
 
 	maze_executable_folder = OrcraftConfigField.Folder(default="", label="Maze Executable Folder", required=True)
 	

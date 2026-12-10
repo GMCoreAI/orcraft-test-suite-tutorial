@@ -24,6 +24,7 @@ class TestResultFieldsConfig(OrcraftTestConfig):
 			"relative to the maze size — are flagged with a warning."
 		)
 	)
+	version = OrcraftConfigField.Text(default="1.1.0")
 
 	maze_executable_folder = OrcraftConfigField.Folder(
 		default="",

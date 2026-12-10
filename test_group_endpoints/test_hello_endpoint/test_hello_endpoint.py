@@ -25,6 +25,7 @@ class TestHelloEndpointConfig(OrcraftTestConfig):
 			"With the default localhost the step runs on the controller's machine; choose an endpoint in the run panel and it runs there."
 		)
 	)
+	version = OrcraftConfigField.Text(default="1.1.0")
 
 	test_endpoint = OrcraftConfigField.Endpoint(default="localhost", label="Test Endpoint")
 

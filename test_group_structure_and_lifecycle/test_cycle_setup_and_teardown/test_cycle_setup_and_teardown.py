@@ -34,6 +34,7 @@ class TestCycleSetupAndTeardownConfig(TestSetupAndTeardownConfig):
 			"With two cycles you can see the test-cycle banners nested inside each cycle."
 		)
 	)
+	version = OrcraftConfigField.Text(default="1.1.0")
 
 	# Two cycles and a small matrix make the added per-cycle scope easy to read.
 	number_of_cycles = OrcraftConfigField.Numeric(label="Cycles", default=2)

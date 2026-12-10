@@ -40,6 +40,7 @@ class TestSetupAndTeardownConfig(OrcraftTestConfig):
 			"_teardown() runs once after every case and deletes the generated files."
 		)
 	)
+	version = OrcraftConfigField.Text(default="1.1.0")
 
 	maze_executable_folder = OrcraftConfigField.PackageFolder(
 		default="",

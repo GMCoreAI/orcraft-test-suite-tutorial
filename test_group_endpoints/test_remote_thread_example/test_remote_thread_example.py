@@ -27,6 +27,7 @@ class TestRemoteThreadExampleConfig(OrcraftTestConfig):
 			"Step 3 retrieves the same task object from Step 1 to stop the thread and collect the count."
 		)
 	)
+	version = OrcraftConfigField.Text(default="1.1.0")
 
 	test_endpoint = OrcraftConfigField.Endpoint(default="localhost", label="Test Endpoint")
 

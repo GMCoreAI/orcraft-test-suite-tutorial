@@ -15,6 +15,7 @@ class TestGroupIntroConfig(OrcraftTestGroupConfig):
 	description = OrcraftConfigField.Text(
 		default="Introductory group covering the simplest Orcraft examples."
 	)
+	version = OrcraftConfigField.Text(default="1.1.0")
 	tests = OrcraftConfigField.Tests(
 		default_factory=lambda: [
 			TestHelloWorld(),

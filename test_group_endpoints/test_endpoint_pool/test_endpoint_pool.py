@@ -35,6 +35,7 @@ class TestEndpointPoolConfig(OrcraftTestConfig):
 			"aux endpoint and solves it there."
 		)
 	)
+	version = OrcraftConfigField.Text(default="2.0.0")
 
 	test_endpoint = OrcraftConfigField.Endpoint(
 		default=OrcraftConfigField.EndpointPool(

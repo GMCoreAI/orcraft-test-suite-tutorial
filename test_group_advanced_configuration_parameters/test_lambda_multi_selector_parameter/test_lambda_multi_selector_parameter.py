@@ -20,6 +20,7 @@ class TestLambdaMultiSelectorParameterConfig(OrcraftTestConfig):
 			"Fetches available maze app releases from GitHub and lets you pick multiple versions to run."
 		)
 	)
+	version = OrcraftConfigField.Text(default="1.1.0")
 
 	maze_app_versions = OrcraftConfigField.MultiSelectLambda(
 		default=(),

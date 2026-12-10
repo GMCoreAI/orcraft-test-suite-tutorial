@@ -31,6 +31,7 @@ class TestUserActionTerminateConfig(OrcraftTestConfig):
 			"Press Terminate and find the teardown's step in the log."
 		)
 	)
+	version = OrcraftConfigField.Text(default="2.0.0")
 
 	endpoint_1 = OrcraftConfigField.Endpoint(default="localhost", label="Endpoint 1")
 	endpoint_2 = OrcraftConfigField.Endpoint(default="localhost", label="Endpoint 2")

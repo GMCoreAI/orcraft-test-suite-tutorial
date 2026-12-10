@@ -30,6 +30,7 @@ class TestMultipleEndpointsAndFilesTransferConfig(OrcraftTestConfig):
 			"transfers the entire folder to Endpoint 2 in one call, then solves both mazes there."
 		)
 	)
+	version = OrcraftConfigField.Text(default="2.0.0")
 
 	endpoint_1 = OrcraftConfigField.Endpoint(default="localhost", label="Endpoint 1")
 	endpoint_2 = OrcraftConfigField.Endpoint(default="localhost", label="Endpoint 2")

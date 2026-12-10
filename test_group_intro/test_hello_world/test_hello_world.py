@@ -19,6 +19,7 @@ class TestHelloWorldConfig(OrcraftTestConfig):
 			"When executed, the test logs a simple Hello World message and returns a passing test result."
 		)
 	)
+	version = OrcraftConfigField.Text(default="1.1.0")
 
 
 class TestHelloWorld(OrcraftTest):

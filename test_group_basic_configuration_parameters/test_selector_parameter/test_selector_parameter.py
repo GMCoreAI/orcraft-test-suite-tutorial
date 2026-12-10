@@ -19,6 +19,7 @@ class TestSelectorParameterConfig(OrcraftTestConfig):
 			"Presents the available maze app commands as options and runs the maze app with the selected one."
 		)
 	)
+	version = OrcraftConfigField.Text(default="1.1.0")
 
 	maze_executable_folder = OrcraftConfigField.Folder(default="", label="Maze Executable Folder", required=True)
 	

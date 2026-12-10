@@ -31,6 +31,7 @@ class TestGroupEndpointsConfig(OrcraftTestGroupConfig):
 			"endpoint disconnection and restart handling."
 		)
 	)
+	version = OrcraftConfigField.Text(default="2.0.0")
 	tests = OrcraftConfigField.Tests(
 		default_factory=lambda: [
 			TestHelloEndpoint(),

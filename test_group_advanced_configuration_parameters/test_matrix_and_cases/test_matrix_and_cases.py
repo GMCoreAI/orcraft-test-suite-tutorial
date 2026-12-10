@@ -19,6 +19,7 @@ class TestMatrixAndCasesConfig(OrcraftTestConfig):
 			"Runs the maze app across all combinations of algorithm, seed, height, and width."
 		)
 	)
+	version = OrcraftConfigField.Text(default="1.1.0")
 
 	maze_executable_folder = OrcraftConfigField.Folder(default="", label="Maze Executable Folder", required=True, layout=OrcraftConfigField.Layout.NewRow)
 	

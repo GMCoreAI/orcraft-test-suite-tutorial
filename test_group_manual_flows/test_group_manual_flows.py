@@ -27,6 +27,7 @@ class TestGroupManualFlowsConfig(OrcraftTestGroupConfig):
 			"and how they travel to Endpoint 2, where they are solved."
 		)
 	)
+	version = OrcraftConfigField.Text(default="2.0.0")
 	tests = OrcraftConfigField.Tests(
 		default_factory=lambda: [
 			TestUserActionMessage(),

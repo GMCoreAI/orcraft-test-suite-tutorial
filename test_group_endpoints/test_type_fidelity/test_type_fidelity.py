@@ -28,6 +28,7 @@ class TestTypeFidelityConfig(OrcraftTestConfig):
 			"exactly after the RPC round-trip."
 		)
 	)
+	version = OrcraftConfigField.Text(default="1.1.0")
 
 	test_endpoint = OrcraftConfigField.Endpoint(default="localhost", label="Test Endpoint")
 

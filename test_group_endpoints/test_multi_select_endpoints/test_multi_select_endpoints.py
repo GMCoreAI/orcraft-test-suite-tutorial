@@ -30,6 +30,7 @@ class TestMultiSelectEndpointsConfig(OrcraftTestConfig):
 			"transfers the entire folder to the aux endpoint in one call, then solves both mazes there."
 		)
 	)
+	version = OrcraftConfigField.Text(default="2.0.0")
 
 	test_endpoint = OrcraftConfigField.Endpoint(default="localhost", label="Test Endpoint")
 	aux_endpoints = OrcraftConfigField.MultiSelectEndpoints(default=("localhost",), label="Aux Endpoints")

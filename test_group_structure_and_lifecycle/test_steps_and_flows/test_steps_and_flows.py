@@ -24,6 +24,7 @@ class TestStepsAndFlowsConfig(OrcraftTestConfig):
 			"then verifies the solver finds no path."
 		)
 	)
+	version = OrcraftConfigField.Text(default="1.1.0")
 
 	maze_executable_folder = OrcraftConfigField.PackageFolder(
 		default="",

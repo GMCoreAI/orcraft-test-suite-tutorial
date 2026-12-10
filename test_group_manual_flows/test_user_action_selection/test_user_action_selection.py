@@ -30,6 +30,7 @@ class TestUserActionSelectionConfig(OrcraftTestConfig):
 			"and solves it on Endpoint 2."
 		)
 	)
+	version = OrcraftConfigField.Text(default="2.0.0")
 
 	endpoint_1 = OrcraftConfigField.Endpoint(default="localhost", label="Endpoint 1")
 	endpoint_2 = OrcraftConfigField.Endpoint(default="localhost", label="Endpoint 2")

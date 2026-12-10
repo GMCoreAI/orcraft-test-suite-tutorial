@@ -23,6 +23,7 @@ class TestGroupStatusesAndResultsConfig(OrcraftTestGroupConfig):
 			"when the actual output does not match what is expected."
 		)
 	)
+	version = OrcraftConfigField.Text(default="1.1.0")
 	tests = OrcraftConfigField.Tests(
 		default_factory=lambda: [
 			TestStatusPassWithWarning(),

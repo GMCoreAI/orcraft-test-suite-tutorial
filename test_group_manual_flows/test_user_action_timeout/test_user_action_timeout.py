@@ -30,6 +30,7 @@ class TestUserActionTimeoutConfig(OrcraftTestConfig):
 			"Left unanswered, the manual flow ends with an error when the time passes, and nothing runs on the endpoints."
 		)
 	)
+	version = OrcraftConfigField.Text(default="2.0.0")
 
 	endpoint_1 = OrcraftConfigField.Endpoint(default="localhost", label="Endpoint 1")
 	endpoint_2 = OrcraftConfigField.Endpoint(default="localhost", label="Endpoint 2")
