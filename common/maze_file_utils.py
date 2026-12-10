@@ -87,6 +87,18 @@ def make_maze_file_path(output_folder: str, width: int, height: int) -> str:
 	return path.replace("\\", "/")
 
 
+def run_maze_subfolder() -> str:
+	"""Return the temp sub-folder that holds this run's own maze files.
+
+	Several runs may share one endpoint at the same time, and each must
+	generate, transfer, solve and delete its own files.
+	"""
+	import os
+	import socket
+
+	return f"orcraft-maze-{socket.gethostname()}-{os.getpid()}"
+
+
 def resolve_workspace_folder(output_folder: str = "", scope: str = "") -> str:
 	"""Resolve the folder that holds the generated maze files.
 

@@ -1,8 +1,5 @@
 from __future__ import annotations
 
-import os
-import socket
-
 from orcraft import (
 	OrcraftTestFlow,
 	OrcraftTestFlowConfig,
@@ -11,6 +8,7 @@ from orcraft import (
 	OrcraftConfigField,
 )
 
+from common.maze_file_utils import run_maze_subfolder
 from test_group_structure_and_lifecycle.test_steps_and_flows.steps.step_delete_existing_maze_file import StepDeleteExistingMazeFile
 from test_group_structure_and_lifecycle.test_steps_and_flows.steps.step_generate_save import StepGenerateSave
 from test_group_structure_and_lifecycle.test_steps_and_flows.steps.step_corrupt_saved_file import StepCorruptSavedFile
@@ -42,7 +40,7 @@ class FlowGenerateSaveCorruptLoadSolve(OrcraftTestFlow):
 		# same time, and each must generate, corrupt and solve its own file.
 		step_1_result = self.run_step(
 			StepDeleteExistingMazeFile,
-			subfolder=f"orcraft-maze-{socket.gethostname()}-{os.getpid()}",
+			subfolder=run_maze_subfolder(),
 			width=self.config.width,
 			height=self.config.height,
 		)
