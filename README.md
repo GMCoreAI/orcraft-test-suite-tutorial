@@ -2,6 +2,20 @@
 
 The test suite the [Orcraft tutorial](https://orcraft.app/tutorial/) builds, step by step, against the Maze application. Every code example on the tutorial pages appears here, so you can follow along in the same project, run it and inspect what happens.
 
+## About Orcraft
+
+[Orcraft](https://orcraft.app) is the platform for test development and orchestration that lets you and your AI agents run the entire testing operation.
+
+You and your AI agents write the test logic, in plain Python. The Orcraft framework takes care of the rest: the GUI, the configuration, the machines the tests run on, getting the code to them, the logs, the results and the CI run.
+
+Install with:
+
+```
+pip install orcraft
+```
+
+[Watch the demo](https://orcraft.app/demo/) · [Getting started](https://orcraft.app/setup/getting-started/)
+
 ## Groups
 
 - Intro
