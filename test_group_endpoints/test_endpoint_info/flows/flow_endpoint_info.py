@@ -33,8 +33,8 @@ class FlowEndpointInfo(OrcraftTestFlow):
 		super().__init__(config)
 
 	def _run_flow(self) -> None:
-		# The framework ships this step. No endpoint is named here: it reads the
-		# test's Test Endpoint, and returns what that machine says about itself.
+		# Built-in step. With no endpoint argument, run_step targets the test's
+		# Test Endpoint (default: localhost) and returns that endpoint's system info.
 		info_result = self.run_step(OrcraftStepEndpointInfo)
 
 		if self.handle_errors(info_result, self.result):
