@@ -12,6 +12,7 @@ from test_group_advanced_configuration_parameters.test_lambda_multi_selector_par
 from test_group_advanced_configuration_parameters.test_matrix_and_cases.test_matrix_and_cases import TestMatrixAndCases
 from test_group_advanced_configuration_parameters.test_cases_exclusion.test_cases_exclusion import TestCasesExclusion
 from test_group_advanced_configuration_parameters.test_matrix_dimensions_randomization.test_matrix_dimensions_randomization import TestMatrixDimensionsRandomization
+from test_group_advanced_configuration_parameters.test_exclude_rules_on_random_dimensions.test_exclude_rules_on_random_dimensions import TestExcludeRulesOnRandomDimensions
 from test_group_advanced_configuration_parameters.test_matrix_lambda_dimensions.test_matrix_lambda_dimensions import TestMatrixLambdaDimensions
 
 
@@ -28,6 +29,7 @@ class TestGroupAdvancedConfigurationParametersConfig(OrcraftTestGroupConfig):
 			TestMatrixAndCases(),
 			TestCasesExclusion(),
 			TestMatrixDimensionsRandomization(),
+			# TestExcludeRulesOnRandomDimensions(),
 			TestMatrixLambdaDimensions(),
 		]
 	)
