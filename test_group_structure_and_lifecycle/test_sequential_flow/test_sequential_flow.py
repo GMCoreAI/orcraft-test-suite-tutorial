@@ -28,7 +28,7 @@ class TestSequentialFlowConfig(OrcraftTestConfig):
 			"Runs the Steps and Flows round trip as a sequence: the test prepares its steps, gives them to two flows "
 			"and gives the flows to one flow sequence.\n"
 			"The number of flows and steps is then known before the first one starts, "
-			"so the run counts them: flow 2 of 2, step 1 of 2.\n"
+			"so the run counts them: flow 1 of 2, step 2 of 2.\n"
 			"Flow 1 deletes any earlier maze file and generates a new one; Flow 2 loads and solves it, "
 			"taking the file from a step of Flow 1."
 		)
